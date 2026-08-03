@@ -105,7 +105,12 @@
   .nav .btn { padding: 11px 22px; font-size: 13.5px; }
 
   /* ===== Hero ===== */
-  .hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; background: var(--bg-dark); color: var(--on-dark); }
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; padding-top: 80px; color: var(--on-dark);
+    background: var(--bg-dark) center/cover;
+    background-image: linear-gradient(100deg, rgba(20,20,20,0.93) 0%, rgba(20,20,20,0.72) 45%, rgba(20,20,20,0.4) 100%), url('https://images.unsplash.com/photo-1648542036561-e1d66a5ae2b1?w=1600&auto=format&fit=crop&q=80');
+    background-size: cover; background-position: center;
+  }
   .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
   .hero-label {
     font-size: 13px; font-weight: 700; letter-spacing: 0.2em; color: var(--accent);
@@ -129,8 +134,13 @@
   @keyframes heroFadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
   .hero-visual { position: relative; height: 460px; opacity: 0; animation: heroFadeIn 0.9s ease-out 0.4s both; }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    border: 2px solid var(--accent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+    pointer-events: none; z-index: 0;
+  }
   .hero-block { position: absolute; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%); }
-  .hero-block-1 { width: 70%; height: 62%; top: 0; left: 10%; background: linear-gradient(150deg, var(--accent), #a92320); }
   .hero-block-2 { width: 42%; height: 38%; bottom: 0; right: 0; background: #ffffff; }
   .hero-block-2 .num { font-family: "M PLUS 1p"; font-weight: 900; color: var(--text); font-size: clamp(26px, 3vw, 40px); padding: 20px; }
   .hero-block-2 .num span { display: block; font-size: 13px; color: var(--text-light); font-weight: 700; margin-top: 6px; }
@@ -319,7 +329,6 @@
       </div>
       <div class="hero-visual">
         <div class="hero-block hero-block-3"></div>
-        <div class="hero-block hero-block-1"></div>
         <div class="hero-block hero-block-2">
           <div class="num">-6.8kg<span>平均体重減少</span></div>
         </div>
